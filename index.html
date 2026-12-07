@@ -31,12 +31,23 @@
 
       <div id="input-box">
             <label for="data-nascimento"> Data de nascimento </label>
-            <input id="data-nascimento" type="date" name="data-nascimento" placeholder="000.000.000-00" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" required>  
+            <input id="data-nascimento" type="date" name="data-nascimento" placeholder="Digite sua data de nascimento"  required>  
     </div>
     
     <div id="input-box">
             <label for="cpf"> CPF</label>
-            <input id="cpf" type="text" name="cpf" inputmode="numeric" placeholder="Digite o número do CPF" required>  
+            <input id="cpf" type="text" name="cpf" inputmode="numeric" maxlength="14" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"placeholder="000.000.000-00" required>  
+    </div>
+    
+    <div id="input-box">
+            <label for="sexo"> Sexo </label>
+            <select id="sexo" type="date" name="sexo"   required>
+                <option value="" disabled selected>Selecione uma opção</option>
+  <option value="feminino">Feminino</option>
+  <option value="masculino">Masculino</option>
+  <option value="outro">Outro</option>
+  <option value="nao-informar">Prefiro não informar</option>
+</select> 
     </div>
 
 
