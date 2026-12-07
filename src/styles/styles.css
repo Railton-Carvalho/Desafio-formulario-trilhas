@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'poppins', 'sans-serif';
+
+}
+body { 
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    background: #FFFFFF
+}
+
+#form_container {
+    width: 80%;
+    height: 80vh;
+    display: flex;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, .212 );
+}
+
+#form_image {
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center ;
+    background-color: #2135A6;
+    padding: 1rem;
+
+}
+ #form_image img {
+    width: 40rem;
+
+ }
+
+ #form_header{
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    padding: 3rem;
+
+ }
+
+ #botoes{
+display: flex;
+justify-content: flex-end;
+gap: 16px;
+ }
+ #botoes button {
+    border: none;
+    background-color: #E43A12;
+    padding: 0.4rem 1rem;
+    border-radius: 5px;
+    cursor:pointer
+ }
+
+#botoes button:hover {
+    background-color: #F67841;
+
+}
+
+#botoes button a{
+    text-decoration: none;
+    font-weight: 500px;
+    color: #ffff
+
+}
+
+#input-box{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.1rem;
+
+}
+
+#input-box input {
+    margin: 0.3rem 0;
+   
+}

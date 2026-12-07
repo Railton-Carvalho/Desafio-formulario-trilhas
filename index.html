@@ -8,25 +8,24 @@
 </head>
 <body>
     <main id="form_container">
-        <div id="form_image">
-            <img src="src/styles/img/Ilustration.png" alt="ilustração">
-            <img src="src/styles/img/logo-trilhas-inova.png" alt="logo-trilhas-inova">
+       
 
         </div>
         <div id="form_header">
             <h1 id="form_title"> Formulário de inscrição </h1>
             <h2 id="form-subtitle"> Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</h2>
-                <button class="cancelar"> cancelar </button>
-                <button class="login"> fazer inscrição</button>
-        
-        </div>
-
-        <div id="input-group">
-            <h1 id="titulo-participante"> Informações do participante</h1>
+                
+                
+            <div id="input-group">
+            <h2 id="titulo-participante"> Informações do participante</h2>
 
             <div id="input-box">
             <label for="nome-completo"> Nome completo</label>
             <input id="nome-completo" type="text" name="nome-completo" placeholder="Digite seu nome completo" required>  
+        
+        </div>
+
+        
     </div>
 
       <div id="input-box">
@@ -41,7 +40,7 @@
     
     <div id="input-box">
             <label for="sexo"> Sexo </label>
-            <select id="sexo" type="date" name="sexo"   required>
+            <select id="sexo" type="option" name="sexo"   required>
                 <option value="" disabled selected>Selecione uma opção</option>
   <option value="feminino">Feminino</option>
   <option value="masculino">Masculino</option>
@@ -50,9 +49,29 @@
 </select> 
     </div>
 
+            <div id="input-box">
+            <label for="title-email"> E-mail </label>
+            <input id="title-email" type="email" name="title-email" placeholder="email" required>  
+    </div>
+
+                <div id="input-box">
+            <label for="telefone"> Telefone </label>
+            <input id="telefone" type="tel" name="telefone" placeholder=" (00) 00000-0000 " required>  
+    </div>
+    
+    <div id="botoes">
+    <button id="cancelar"> 
+        <a href="#"> cancelar </a></button>
+
+                <button id="login"> <a href="#"> Fazer inscrição </a></button>
+            
+            </div>
 
 
         </div>
+
+     <div id="form_image">
+            <img src="src/styles/img/ilustração.png" alt="ilustração">
 
     </main>
 
