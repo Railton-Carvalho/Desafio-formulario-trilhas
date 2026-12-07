@@ -23,8 +23,24 @@
 
         <div id="input-group">
             <h1 id="titulo-participante"> Informações do participante</h1>
+
+            <div id="input-box">
             <label for="nome-completo"> Nome completo</label>
-            <input id="nome-completo" type="text">
+            <input id="nome-completo" type="text" name="nome-completo" placeholder="Digite seu nome completo" required>  
+    </div>
+
+      <div id="input-box">
+            <label for="data-nascimento"> Data de nascimento </label>
+            <input id="data-nascimento" type="date" name="data-nascimento" placeholder="000.000.000-00" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" required>  
+    </div>
+    
+    <div id="input-box">
+            <label for="cpf"> CPF</label>
+            <input id="cpf" type="text" name="cpf" inputmode="numeric" placeholder="Digite o número do CPF" required>  
+    </div>
+
+
+
         </div>
 
     </main>
