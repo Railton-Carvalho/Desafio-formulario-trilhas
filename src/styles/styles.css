@@ -4,7 +4,7 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
-    font-family: 'poppins', 'sans-serif';
+    font-family: 'Poppins', 'sans-serif';
 
 }
 body { 
@@ -15,7 +15,7 @@ body {
     background: #FFFFFF
 }
 #form_title {
-    margin: 5 px 0 5px 0px;
+    margin: 5px 0 5px 0px;
     font-size: 25px;
 }
 
@@ -41,7 +41,7 @@ body {
 }
 
 #form_image {
-    width: 60%;
+    width: 50%;
     display: flex;
     justify-content: center;
     align-items: center ;
@@ -55,7 +55,7 @@ body {
  }
 
  #form_header{
-    width: 50%;
+    width: 40%;
     display: flex;
     justify-content: center;
     flex-direction: column;
@@ -89,7 +89,7 @@ gap: 16px;
 
 }
 
-#input-box{
+.input-box{
     display: flex;
 
     flex-direction: column;
@@ -98,18 +98,34 @@ gap: 16px;
 
 }
 
-#input-box input {
+.input-box input {
     margin: 0.3rem 0;
     
 }
-#input-box input::placeholder{
+.input-box input::placeholder{
     color: #000000be;
 }
 
 #input-group {
     display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
     justify-content: space-between;
+    padding: 1rem 0;
     padding: 1rem 0;
 
 
+}
+
+.input-box.erro input {
+  border: 1.5px solid #d93025;
+  outline: none;
+}
+
+.erro-msg {
+  display: block;
+  min-height: 16px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #d93025;
 }
