@@ -1,6 +1,7 @@
 const form = document.getElementById("form-inscricao");
 const nomeInput = document.getElementById("nome-completo");
 const dataInput = document.getElementById("data-nascimento");
+const cpfInput = document.getElementById("cpf");
 const sexoInput = document.getElementById("sexo");
 const emailInput = document.getElementById("title-email");
 const telefoneInput = document.getElementById("telefone");
@@ -17,6 +18,43 @@ telefoneInput.addEventListener("input", () => {
   }
   telefoneInput.value = digitos;
 });
+
+// mascara do cpf: 000.000.000-00
+cpfInput.addEventListener("input", () => {
+  let digitos = cpfInput.value.replace(/\D/g, "").slice(0, 11);
+
+  digitos = digitos.replace(/(\d{3})(\d)/, "$1.$2");
+  digitos = digitos.replace(/(\d{3})(\d)/, "$1.$2");
+  digitos = digitos.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+  cpfInput.value = digitos;
+});
+
+// confere os 2 digitos verificadores do cpf
+function validarCpf(cpf) {
+  const numeros = cpf.replace(/\D/g, "");
+
+  // cpf com os 11 numeros iguais (111.111.111-11) passa na conta mas nao vale
+  if (numeros.length !== 11 || /^(\d)\1+$/.test(numeros)) {
+    return false;
+  }
+
+  let soma = 0;
+  for (let i = 0; i < 9; i++) {
+    soma += Number(numeros[i]) * (10 - i);
+  }
+  let digito1 = (soma * 10) % 11;
+  if (digito1 === 10) digito1 = 0;
+
+  soma = 0;
+  for (let i = 0; i < 10; i++) {
+    soma += Number(numeros[i]) * (11 - i);
+  }
+  let digito2 = (soma * 10) % 11;
+  if (digito2 === 10) digito2 = 0;
+
+  return digito1 === Number(numeros[9]) && digito2 === Number(numeros[10]);
+}
 
 function validarEmail(email) {
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -57,6 +95,13 @@ form.addEventListener("submit", (event) => {
     tudoCerto = false;
   } else {
     limparErro(dataInput);
+  }
+
+  if (!validarCpf(cpfInput.value)) {
+    mostrarErro(cpfInput, "Insira um CPF válido");
+    tudoCerto = false;
+  } else {
+    limparErro(cpfInput);
   }
 
   if (sexoInput.value === "") {
