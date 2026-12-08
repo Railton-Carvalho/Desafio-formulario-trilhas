@@ -13,7 +13,7 @@
     
         <div id="form_header">
             <h1 id="form_title"> Formulário de inscrição </h1>
-            <h2 id="form-subtitle"> Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</h2>
+            <p id="form-subtitle"> Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
 
         <form id="form-inscricao" novalidate>
             <div id="input-group">
@@ -26,9 +26,6 @@
         
         </div>
 
-        
-    </div>
-
       <div class="input-box">
             <label for="data-nascimento"> Data de nascimento </label>
             <input id="data-nascimento" type="date" name="data-nascimento" placeholder="Digite sua data de nascimento"  required>  
@@ -37,13 +34,13 @@
     
     <div class="input-box">
             <label for="cpf"> CPF</label>
-            <input id="cpf" type="text" name="cpf" inputmode="numeric" maxlength="14" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"placeholder="000.000.000-00" required>  
+            <input id="cpf" type="text" name="cpf" inputmode="numeric" maxlength="14" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" placeholder="000.000.000-00" required>  
             <span class="erro-msg"></span>
     </div>
     
     <div class="input-box">
             <label for="sexo"> Sexo </label>
-            <select id="sexo" type="option" name="sexo"   required>
+            <select id="sexo" name="sexo" required>
                 <option value="" disabled selected>Selecione uma opção</option>
   <option value="feminino">Feminino</option>
   <option value="masculino">Masculino</option>
@@ -63,7 +60,8 @@
             <input id="telefone" type="tel" name="telefone" placeholder=" (00) 00000-0000 " required>  
             <span class="erro-msg"></span>
     </div>
-    
+            </div>
+
     <div id="botoes">
     <button id="cancelar" type="reset">Cancelar</button>
 
