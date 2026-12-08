@@ -225,3 +225,13 @@ gap: 16px;
     width: 100%;
   }
 }
+
+#sucesso {
+  display: none;
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: #e7f6ef;
+  color: #12805c;
+  font-size: 14px;
+}

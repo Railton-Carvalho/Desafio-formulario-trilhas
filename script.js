@@ -88,65 +88,83 @@ function limparErro(input) {
   caixa.querySelector(".erro-msg").textContent = "";
 }
 
+// cada campo com a regra dele e a mensagem de erro
+const regras = [
+  {
+    input: nomeInput,
+    valido: () => nomeInput.value.trim().split(" ").filter((p) => p !== "").length >= 2,
+    mensagem: "Digite seu nome completo",
+  },
+  {
+    input: dataInput,
+    valido: () => dataInput.value !== "" && new Date(dataInput.value) <= new Date(),
+    mensagem: "Digite uma data de nascimento válida",
+  },
+  {
+    input: cpfInput,
+    valido: () => validarCpf(cpfInput.value),
+    mensagem: "Insira um CPF válido",
+  },
+  {
+    input: sexoInput,
+    valido: () => sexoInput.value !== "",
+    mensagem: "Selecione uma opção",
+  },
+  {
+    input: emailInput,
+    valido: () => validarEmail(emailInput.value),
+    mensagem: "Insira um e-mail válido",
+  },
+  {
+    input: telefoneInput,
+    valido: () => validarTelefone(telefoneInput.value),
+    mensagem: "Insira um número de telefone válido",
+  },
+  {
+    input: termosInput,
+    valido: () => termosInput.checked,
+    mensagem: "Você precisa aceitar os termos para continuar",
+  },
+];
+
+function conferir(regra) {
+  if (regra.valido()) {
+    limparErro(regra.input);
+    return true;
+  }
+  mostrarErro(regra.input, regra.mensagem);
+  return false;
+}
+
+// confere quando sai do campo, e se tiver com erro vai conferindo enquanto digita
+regras.forEach((regra) => {
+  regra.input.addEventListener("blur", () => conferir(regra));
+  regra.input.addEventListener("change", () => conferir(regra));
+  regra.input.addEventListener("input", () => {
+    if (regra.input.closest(".input-box").classList.contains("erro")) {
+      conferir(regra);
+    }
+  });
+});
+
+const sucesso = document.getElementById("sucesso");
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   let tudoCerto = true;
-
-  if (nomeInput.value.trim().split(" ").filter((p) => p !== "").length < 2) {
-    mostrarErro(nomeInput, "Digite seu nome completo");
-    tudoCerto = false;
-  } else {
-    limparErro(nomeInput);
-  }
-
-  if (dataInput.value === "" || new Date(dataInput.value) > new Date()) {
-    mostrarErro(dataInput, "Digite uma data de nascimento válida");
-    tudoCerto = false;
-  } else {
-    limparErro(dataInput);
-  }
-
-  if (!validarCpf(cpfInput.value)) {
-    mostrarErro(cpfInput, "Insira um CPF válido");
-    tudoCerto = false;
-  } else {
-    limparErro(cpfInput);
-  }
-
-  if (sexoInput.value === "") {
-    mostrarErro(sexoInput, "Selecione uma opção");
-    tudoCerto = false;
-  } else {
-    limparErro(sexoInput);
-  }
-
-  if (!validarEmail(emailInput.value)) {
-    mostrarErro(emailInput, "Insira um e-mail válido");
-    tudoCerto = false;
-  } else {
-    limparErro(emailInput);
-  }
-
-  if (!validarTelefone(telefoneInput.value)) {
-    mostrarErro(telefoneInput, "Insira um número de telefone válido");
-    tudoCerto = false;
-  } else {
-    limparErro(telefoneInput);
-  }
-
-  if (!termosInput.checked) {
-    mostrarErro(termosInput, "Você precisa aceitar os termos para continuar");
-    tudoCerto = false;
-  } else {
-    limparErro(termosInput);
-  }
+  regras.forEach((regra) => {
+    if (!conferir(regra)) {
+      tudoCerto = false;
+    }
+  });
 
   if (!tudoCerto) {
     return;
   }
 
-  alert("Dados válidos! Enviando inscrição...");
+  form.reset();
+  sucesso.style.display = "block";
 });
 
 // quando clicar em cancelar tira as mensagens de erro tambem
@@ -155,4 +173,5 @@ form.addEventListener("reset", () => {
     caixa.classList.remove("erro");
     caixa.querySelector(".erro-msg").textContent = "";
   });
+  sucesso.style.display = "none";
 });
