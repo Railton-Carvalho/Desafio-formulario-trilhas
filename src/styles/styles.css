@@ -119,6 +119,28 @@ gap: 16px;
   outline: none;
 }
 
+.termos {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.termos input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #E8431A;
+  cursor: pointer;
+}
+
+.termos a {
+  color: #E8431A;
+  font-weight: 500;
+  text-decoration: none;
+}
+
 .erro-msg {
   display: block;
   min-height: 16px;

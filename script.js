@@ -5,6 +5,7 @@ const cpfInput = document.getElementById("cpf");
 const sexoInput = document.getElementById("sexo");
 const emailInput = document.getElementById("title-email");
 const telefoneInput = document.getElementById("telefone");
+const termosInput = document.getElementById("termos");
 
 telefoneInput.addEventListener("input", () => {
   let digitos = telefoneInput.value.replace(/\D/g, "").slice(0, 11);
@@ -123,6 +124,13 @@ form.addEventListener("submit", (event) => {
     tudoCerto = false;
   } else {
     limparErro(telefoneInput);
+  }
+
+  if (!termosInput.checked) {
+    mostrarErro(termosInput, "Você precisa aceitar os termos para continuar");
+    tudoCerto = false;
+  } else {
+    limparErro(termosInput);
   }
 
   if (!tudoCerto) {
