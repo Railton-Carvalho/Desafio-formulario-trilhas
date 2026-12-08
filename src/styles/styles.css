@@ -16,19 +16,23 @@ body {
 }
 #form_title {
     margin: 5px 0 5px 0px;
-    font-size: 25px;
+    font-size: 24px;
+    font-weight: 500;
+    color: #1d1d1f;
 }
 
 #form-subtitle {
-    font-size: 20px;
-    font-weight: 200;
+    font-size: 15px;
+    font-weight: 400;
+    color: #5c5c60;
 }
 
 #titulo-participante{
     padding-top: 30px;
     padding-bottom: 10px;
-    font-size: 20px;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1d1d1f;
 }
 
 
@@ -70,18 +74,29 @@ justify-content: flex-end;
 gap: 16px;
  }
  #botoes button {
-    border: none;
-    background-color: #E43A12;
-    padding: 0.4rem 1rem;
-    border-radius: 5px;
+    border: 1px solid #E8431A;
+    background-color: #E8431A;
+    height: 43px;
+    padding: 0 21px;
+    border-radius: 6px;
     cursor:pointer;
     color: #ffffff;
+    font-size: 15px;
     font-weight: 500;
  }
 
 #botoes button:hover {
-    background-color: #F67841;
+    background-color: #cf3f12;
 
+}
+
+#botoes #cancelar {
+    background-color: #ffffff;
+    color: #E8431A;
+}
+
+#botoes #cancelar:hover {
+    background-color: #fdf0eb;
 }
 
 
@@ -94,12 +109,31 @@ gap: 16px;
 
 }
 
-.input-box input {
-    margin: 0.3rem 0;
-    
+.input-box label {
+    font-size: 13px;
+    color: #5c5c60;
+    margin-bottom: 6px;
 }
+
+.input-box input:not([type="checkbox"]),
+.input-box select {
+    height: 43px;
+    padding: 0 14px;
+    border: 1px solid #d6d6db;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #1d1d1f;
+    background-color: #ffffff;
+}
+
+.input-box input:focus,
+.input-box select:focus {
+    outline: none;
+    border-color: #2135A6;
+}
+
 .input-box input::placeholder{
-    color: #000000be;
+    color: #a3a3a8;
 }
 
 #input-group {
@@ -119,11 +153,14 @@ gap: 16px;
   outline: none;
 }
 
-.termos {
+.input-box .termos {
   display: flex;
   align-items: flex-start;
   gap: 12px;
+  margin-top: 16px;
+  margin-bottom: 0;
   font-size: 14px;
+  color: #3a3a3c;
   cursor: pointer;
 }
 
