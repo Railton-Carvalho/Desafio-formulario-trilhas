@@ -113,7 +113,8 @@ gap: 16px;
 
 }
 
-.input-box.erro input {
+.input-box.erro input,
+.input-box.erro select {
   border: 1.5px solid #d93025;
   outline: none;
 }

@@ -22,6 +22,7 @@
             <div class="input-box">
             <label for="nome-completo"> Nome completo</label>
             <input id="nome-completo" type="text" name="nome-completo" placeholder="Digite seu nome completo" required>  
+            <span class="erro-msg"></span>
         
         </div>
 
@@ -31,11 +32,13 @@
       <div class="input-box">
             <label for="data-nascimento"> Data de nascimento </label>
             <input id="data-nascimento" type="date" name="data-nascimento" placeholder="Digite sua data de nascimento"  required>  
+            <span class="erro-msg"></span>
     </div>
     
     <div class="input-box">
             <label for="cpf"> CPF</label>
             <input id="cpf" type="text" name="cpf" inputmode="numeric" maxlength="14" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"placeholder="000.000.000-00" required>  
+            <span class="erro-msg"></span>
     </div>
     
     <div class="input-box">
@@ -47,15 +50,18 @@
   <option value="outro">Outro</option>
   <option value="nao-informar">Prefiro não informar</option>
 </select> 
+            <span class="erro-msg"></span>
     </div>
             <div class="input-box">
             <label for="title-email"> E-mail </label>
             <input id="title-email" type="email" name="title-email" placeholder="email" required>  
+            <span class="erro-msg"></span>
     </div>
 
                 <div class="input-box">
             <label for="telefone"> Telefone </label>
             <input id="telefone" type="tel" name="telefone" placeholder=" (00) 00000-0000 " required>  
+            <span class="erro-msg"></span>
     </div>
     
     <div id="botoes">
